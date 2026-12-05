@@ -10,7 +10,7 @@ const ROT = new Color("#ff2b2b");
 // Foto einmal laden und auf dem iPhone speichern, damit das Widget auch offline funktioniert
 async function foto() {
   const fm = FileManager.local();
-  const pfad = fm.joinPath(fm.documentsDirectory(), "countdown-foto.jpg");
+  const pfad = fm.joinPath(fm.documentsDirectory(), "countdown-foto-neu.jpg");
   if (fm.fileExists(pfad)) return fm.readImage(pfad);
   try {
     const bild = await new Request(FOTO_URL).loadImage();
