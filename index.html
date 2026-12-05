@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown bis 27. Dezember</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #1e1b2e url("foto.jpg") center / cover no-repeat fixed;
+    color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+    padding: 24px;
+  }
+  .flag { display: none; }
+  .card { position: relative; z-index: 1; text-align: center; width: 100%; max-width: 560px; min-height: calc(100vh - 48px); display: flex; flex-direction: column; justify-content: space-between; }
+  .grid { margin-top: auto; }
+  h1 { font-size: 1.6rem; font-weight: 700; color: #ff2b2b; margin: 0 0 6px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); }
+  .target { font-size: clamp(0.8rem, 4.4vw, 1.15rem); font-weight: 700; color: #ff2b2b; margin: 0; white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .unit {
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 16px;
+    padding: 18px 8px;
+  }
+  .num {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .label { margin-top: 8px; font-size: 0.85rem; color: #c9b8ff; }
+  .done { font-size: 2rem; font-weight: 700; display: none; }
+</style>
+</head>
+<body>
+  <svg class="flag" viewBox="0 0 720 504" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="720" height="504" fill="#009c3b"/>
+    <polygon points="360,36 684,252 360,468 36,252" fill="#ffdf00"/>
+    <circle cx="360" cy="252" r="126" fill="#002776"/>
+    <path d="M238,226 Q360,200 482,226 L482,248 Q360,222 238,248 Z" fill="#ffffff"/>
+  </svg>
+  <div class="card">
+    <div class="unit head">
+      <h1>Bis mein Schatz zurück ist</h1>
+      <p class="target">Ankunft: 27. Dezember 2026, 06:00 Uhr</p>
+    </div>
+    <div class="grid" id="grid">
+      <div class="unit"><div class="num" id="d">--</div><div class="label">Tage</div></div>
+      <div class="unit"><div class="num" id="h">--</div><div class="label">Stunden</div></div>
+      <div class="unit"><div class="num" id="m">--</div><div class="label">Minuten</div></div>
+      <div class="unit"><div class="num" id="s">--</div><div class="label">Sekunden</div></div>
+    </div>
+    <div class="done" id="done">Sie ist zurück! 🎉</div>
+  </div>
+<script>
+  // Zieldatum: 27. Dezember 2026, 06:00 Uhr deutscher Zeit (MEZ, UTC+01:00)
+  const target = new Date("2026-12-27T06:00:00+01:00");
+  const pad = n => String(n).padStart(2, "0");
+
+  function update() {
+    const diff = target - new Date();
+    if (diff <= 0) {
+      document.getElementById("grid").style.display = "none";
+      document.getElementById("done").style.display = "block";
+      clearInterval(timer);
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    document.getElementById("d").textContent = days;
+    document.getElementById("h").textContent = pad(hours);
+    document.getElementById("m").textContent = pad(minutes);
+    document.getElementById("s").textContent = pad(seconds);
+  }
+
+  update();
+  const timer = setInterval(update, 1000);
+</script>
+</body>
+</html>
