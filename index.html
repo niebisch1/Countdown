@@ -9,38 +9,38 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    height: 100vh;
-    height: 100dvh;
+    min-height: 100vh;
     display: flex;
     align-items: stretch;
     justify-content: center;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #1e1b2e url("foto.jpg") center / cover no-repeat fixed;
+    background: #6b5443 url("foto.jpg") center / cover no-repeat fixed;
     color: #ffffff;
     position: relative;
-    overflow: hidden;
-    padding: 12px;
+    overflow-x: hidden;
+    padding: 24px;
   }
   .flag { display: none; }
-  .card { position: relative; z-index: 1; text-align: center; width: 100%; max-width: 520px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .card { position: relative; z-index: 1; text-align: center; width: 100%; max-width: 560px; min-height: calc(100vh - 48px); display: flex; flex-direction: column; justify-content: space-between; }
   .grid { margin-top: auto; }
-  h1 { font-size: clamp(1.1rem, 5vw, 1.4rem); font-weight: 700; color: #ff2b2b; margin: 0 0 6px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); }
-  .target { font-size: clamp(0.8rem, 4.4vw, 1.15rem); font-weight: 700; color: #ff2b2b; margin: 0; white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  h1 { font-size: clamp(1rem, 5.6vw, 1.5rem); font-weight: 700; color: #e8898b; margin: 0 0 6px; white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); }
+  .target { font-size: clamp(0.8rem, 4.4vw, 1.15rem); font-weight: 700; color: #e8898b; margin: 0; white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .unit {
     background: rgba(0, 0, 0, 0.45);
-    border-radius: 12px;
-    padding: 10px 6px;
+    border-radius: 16px;
+    padding: 18px 8px;
   }
   .num {
-    font-size: clamp(1.5rem, 7vw, 2.4rem);
+    font-size: clamp(2rem, 8vw, 3.2rem);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
-  .label { margin-top: 4px; font-size: 0.75rem; color: #c9b8ff; }
+  .label { margin-top: 8px; font-size: 0.85rem; color: #c9b8ff; }
   .done { font-size: 2rem; font-weight: 700; display: none; }
 </style>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 </head>
 <body>
   <svg class="flag" viewBox="0 0 720 504" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -51,7 +51,7 @@
   </svg>
   <div class="card">
     <div class="unit head">
-      <h1>Bis mein Schatz zurück ist</h1>
+      <h1>Bis zu unserem Wiedersehen</h1>
       <p class="target">Ankunft: 27. Dezember 2026, 06:00 Uhr</p>
     </div>
     <div class="grid" id="grid">
