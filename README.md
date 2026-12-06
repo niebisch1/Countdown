@@ -1,6 +1,6 @@
-# Countdown bis 27. Dezember
+# Countdown bis 28. Dezember
 
-Ein kleiner Countdown bis zur Ankunft am 27. Dezember 2026, 06:00 Uhr (MEZ).
+Ein kleiner Countdown bis zur Ankunft am 28. Dezember 2026, 10:11 Uhr (MEZ).
 
 ## Online ansehen (GitHub Pages)
 

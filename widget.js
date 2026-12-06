@@ -1,7 +1,7 @@
 // Countdown-Widget für die iPhone-App „Scriptable“
-// Zeigt die Zeit bis 27. Dezember 2026, 06:00 Uhr (MEZ) mit eurem Foto im Hintergrund.
+// Zeigt die Zeit bis 28. Dezember 2026, 10:11 Uhr (MEZ) mit eurem Foto im Hintergrund.
 
-const ZIEL = new Date("2026-12-27T06:00:00+01:00");
+const ZIEL = new Date("2026-12-28T10:11:00+01:00");
 const TITEL = "Bis zu unserem Wiedersehen";
 const FOTO_URL = "https://raw.githubusercontent.com/niebisch1/Countdown/main/foto.jpg";
 const SEITE_URL = "https://niebisch1.github.io/Countdown/";
