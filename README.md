@@ -18,3 +18,9 @@ Ein kleiner Countdown bis zur Ankunft am 28. Dezember 2026, 10:11 Uhr (MEZ).
 6. Das neue Widget lange drücken → **Widget bearbeiten** → bei „Script“ **Countdown** auswählen.
 
 Ein Tipp aufs Widget öffnet die Countdown-Seite. iOS aktualisiert Widgets nur alle paar Minuten, daher zeigt das Widget Tage, Stunden und Minuten (ohne Sekunden).
+
+## Gemeinsamer Kalender
+
+Im Ordner [`kalender/`](kalender/) liegt eine Kalender-App für zwei Personen mit Schichten, Urlaub,
+farbigen Terminen, Synchronisation und Push-Benachrichtigungen.
+Einrichtung: [kalender/ANLEITUNG.md](kalender/ANLEITUNG.md) · Adresse: https://niebisch1.github.io/Countdown/kalender/

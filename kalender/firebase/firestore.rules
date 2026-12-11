@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// Nur eure beiden Konten dürfen den Kalender lesen und schreiben.
+// WICHTIG: Die beiden E-Mail-Adressen hier eintragen (klein geschrieben),
+// genau wie in kalender/config.js.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isMember() {
+      return request.auth != null
+        && request.auth.token.email.lower() in ['ich@example.com', 'freundin@example.com'];
+    }
+
+    match /calendars/{cal} {
+      allow read, write: if isMember();
+
+      match /{rest=**} {
+        allow read, write: if isMember();
+      }
+    }
+  }
+}
